@@ -1,2 +1,3 @@
-# kickarena-mail
-KickArena Mail Support Panel
+# Kickarena-mail
+
+Hosted on GitHub Pages.
