@@ -276,7 +276,7 @@ function authorize() { Logger.log('Sisa kuota: ' + MailApp.getRemainingDailyQuot
 <!-- ================= PANEL ================= -->
 <script>
 const SRC = '<!doctype html>\n' + document.documentElement.outerHTML; // sumber asli untuk deploy
-const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyMctb6YvXjI0ujfRK8sWAfYgsaRsmfAeHF4obJnrOjZr3aGDTrcLRWGLmXhlUm5GGy/exec";
+const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyIfU7Sj9w93blXXT48NtxFbQ8T-S3OZ5XF6OKRYaHl7kJIDN1Hf2c-a6bdcpegFwI/exec";
 
 const $ = id => document.getElementById(id);
 const ls = {
@@ -367,7 +367,7 @@ $('btnDeploy').onclick = e => run(e.target, async()=>{
 
   // Upload panel (URL backend ikut, kunci rahasia TIDAK)
   const url = $('cfgUrl').value.trim();
-  const site = SRC.replace("const DEFAULT_URL = '';", `const DEFAULT_URL = ${JSON.stringify(url)};`);
+  const site = SRC.replace("const DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyIfU7Sj9w93blXXT48NtxFbQ8T-S3OZ5XF6OKRYaHl7kJIDN1Hf2c-a6bdcpegFwI/exec";", `const DEFAULT_URL = ${JSON.stringify(url)};`);
   const cur = await gh(token,`/repos/${owner}/${repo}/contents/index.html?ref=${branch}`);
   log('Upload index.html...');
   const up = await gh(token,`/repos/${owner}/${repo}/contents/index.html`,{method:'PUT',body:JSON.stringify({
